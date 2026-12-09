@@ -27,18 +27,29 @@ Hay que crear un archivo `.env` copiando `.env.template` con la URL y la key de 
 2. En el `app.json` puse el nombre de la app y el package de Android y el bundleIdentifier de iOS.
 3. Inicié sesión en Expo con `eas login` y vinculé el proyecto con `eas build:configure`.
 4. Configuré el `eas.json` con dos perfiles: `preview` para sacar el APK y `production` para el AAB.
-5. Compilé el APK, lo instalé en el celular de un compañero y probé que cargue la cartelera y el detalle sin tener prendido Expo Go.
+5. Compilé el APK y lo instalé en el emulador MSI App Player (Android), porque mi celular es iPhone y no instala APK. Probé que cargue la cartelera y el detalle de una película sin Expo Go y sin Metro.
 6. Compilé el AAB con el perfil production (no lo subí a Play Store porque no tengo cuenta de Play Console).
 
 Un problema que encontré: el `.env` está en el `.gitignore` y EAS no lo sube, entonces el APK iba a salir sin la key de la API y no cargaría ninguna película. Lo solucioné creando las variables en Expo con `eas env:create` (para preview y production) y en cada perfil del `eas.json` puse `environment` para que el build las use. Así la key tampoco queda subida en el repositorio.
 
 ## Enlaces de los builds
 
-- APK (preview): 
-- AAB (production): 
-- versionCode del AAB: 
+- APK (preview): https://expo.dev/accounts/jash_cazt/projects/cine-app/builds/43ccde70-c04d-4bde-8615-13ea4133c68c
+- AAB (production): https://expo.dev/accounts/jash_cazt/projects/cine-app/builds/c3ef1889-73be-481e-bbb2-ccdbd06dfdd1
+- versionCode del AAB: 2 (el APK salió con el 1, como uso autoIncrement y appVersionSource remote Expo lleva la cuenta)
 
-Las capturas están en la carpeta `evidencias`.
+Las capturas están en la carpeta `evidencias`:
+
+- `01-expo-doctor.png`: expo-doctor con 20/20
+- `02-expo-config.png`: nombre, versión y package de la app
+- `03-eas-whoami.png`: mi cuenta de Expo
+- `04-eas-json.png`: perfiles preview y production
+- `05-build-apk.png`: build del APK terminado
+- `06-app-instalada.png`: Cine App instalada en MSI App Player
+- `07-cartelera.png`: la app cargando la cartelera
+- `08-detalle.png`: detalle de una película
+- `09-build-aab.png`: build del AAB terminado
+- `video-app.mp4`: video corto usando la app
 
 ## Checkpoints
 
@@ -58,7 +69,7 @@ Está en el `app.json` dentro de `android.package`, en mi caso `com.alexcast.cin
 
 **29. ¿Qué función probaste en el otro celular y cómo sabes que no dependía de Metro?**
 
-Probé que cargue la cartelera de películas y entrar al detalle de una película. Para asegurarme apagué el `npx expo start` de mi laptop y abrí la app desde el ícono en el celular de mi compañero, sin Expo Go, y cargó todo normal.
+Probé que cargue la cartelera de películas y entrar al detalle de una película. Como tengo iPhone, lo instalé en el emulador MSI App Player que es Android. La app la abrí desde su ícono, no desde Expo Go, y el APK de preview no se conecta a Metro, trae todo el código adentro, así que cargó solo con internet para la API.
 
 **30. ¿Qué revisaste antes de compilar si tu app usa una API?**
 
