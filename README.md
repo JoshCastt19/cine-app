@@ -1,84 +1,47 @@
 # Cine App
 
-App de cartelera de cine hecha con React Native y Expo (SDK 58). Muestra las películas que están en cines usando la API de TMDB y al tocar una se ve su detalle (sinopsis, géneros, duración y puntuación).
+Práctica de laboratorio: Compilación y distribución de apps (EAS Build)
 
-Curso: Programación de Aplicaciones Móviles - VI ciclo
-Práctica: Compilación y distribución de apps con EAS Build
+App de cartelera de cine hecha con React Native y Expo SDK 58, usa la API de TMDB.
 
-## Cómo correrlo
+Package: com.alexcast.cineapp
+Versión: 1.0.0
 
-```
-npm install
-npx expo start
-```
-
-Hay que crear un archivo `.env` copiando `.env.template` con la URL y la key de TMDB.
-
-## Datos de la app
-
-- Nombre: Cine App
-- Package Android: com.alexcast.cineapp
-- Bundle iOS: com.alexcast.cineapp
-- Versión: 1.0.0
-
-## Lo que hice en la práctica
-
-1. Revisé que el proyecto esté en Expo 58 y corrí `npx expo install --check` y `npx expo-doctor`. Me salieron varios paquetes desactualizados, los arreglé con `npx expo install --fix` y ya pasó todo (20/20).
-2. En el `app.json` puse el nombre de la app y el package de Android y el bundleIdentifier de iOS.
-3. Inicié sesión en Expo con `eas login` y vinculé el proyecto con `eas build:configure`.
-4. Configuré el `eas.json` con dos perfiles: `preview` para sacar el APK y `production` para el AAB.
-5. Compilé el APK y lo instalé en el emulador MSI App Player (Android), porque mi celular es iPhone y no instala APK. Probé que cargue la cartelera y el detalle de una película sin Expo Go y sin Metro.
-6. Compilé el AAB con el perfil production (no lo subí a Play Store porque no tengo cuenta de Play Console).
-
-Un problema que encontré: el `.env` está en el `.gitignore` y EAS no lo sube, entonces el APK iba a salir sin la key de la API y no cargaría ninguna película. Lo solucioné creando las variables en Expo con `eas env:create` (para preview y production) y en cada perfil del `eas.json` puse `environment` para que el build las use. Así la key tampoco queda subida en el repositorio.
-
-## Enlaces de los builds
+## Builds
 
 - APK (preview): https://expo.dev/accounts/jash_cazt/projects/cine-app/builds/43ccde70-c04d-4bde-8615-13ea4133c68c
 - AAB (production): https://expo.dev/accounts/jash_cazt/projects/cine-app/builds/c3ef1889-73be-481e-bbb2-ccdbd06dfdd1
-- versionCode del AAB: 2 (el APK salió con el 1, como uso autoIncrement y appVersionSource remote Expo lleva la cuenta)
 
-Las capturas están en la carpeta `evidencias`:
-
-- `01-expo-doctor.png`: expo-doctor con 20/20
-- `02-expo-config.png`: nombre, versión y package de la app
-- `03-eas-whoami.png`: mi cuenta de Expo
-- `04-eas-json.png`: perfiles preview y production
-- `05-build-apk.png`: build del APK terminado
-- `06-app-instalada.png`: Cine App instalada en MSI App Player
-- `07-cartelera.png`: la app cargando la cartelera
-- `08-detalle.png`: detalle de una película
-- `09-build-aab.png`: build del AAB terminado
-- `video-app.mp4`: video corto usando la app
+Las capturas y el video están en la carpeta `evidencias`. El APK lo probé en el emulador MSI App Player porque mi celular es iPhone, y en el iPhone la abrí con Expo Go.
 
 ## Checkpoints
 
-**Paso 4:** si un compañero quiere instalar la app en su Android, uso el perfil preview porque me da un .apk que se instala directo. Si Google Play me pide el paquete, uso production que me da el .aab.
+Paso 4: para que un compañero instale la app en Android uso el perfil preview, que da un .apk. Para Google Play uso production, que da un .aab.
 
-**Paso 6:** el apk y el aab tienen la misma app adentro, la diferencia es para qué sirven. El apk lo puedo pasar e instalar en cualquier celular, el aab no se puede instalar así nomás, es el formato que pide Google Play y ellos generan los apk para cada tipo de celular.
+Paso 6: package com.alexcast.cineapp, versión 1.0.0, número interno de compilación 2. El apk y el aab tienen la misma app pero el apk se instala directo y el aab es para subirlo a Google Play.
 
 ## Preguntas
 
-**27. ¿Qué diferencia preview de production en el eas.json y qué archivo da cada uno?**
+27. Muestra en tu eas.json qué diferencia las instrucciones para preview y production. ¿Qué archivo produce cada una en Android?
 
-En preview puse `distribution: internal` y `buildType: apk`, o sea es para probar fuera de la tienda y me da un .apk. En production está `distribution: store`, `buildType: app-bundle` y `autoIncrement: true`, eso me da un .aab para la tienda y cada vez que compilo sube solo el número de versión interno.
+En preview está `distribution: internal` y `buildType: apk`, entonces genera un .apk para instalar fuera de la tienda. En production está `distribution: store`, `buildType: app-bundle` y `autoIncrement: true`, genera un .aab para la tienda y sube el número de compilación cada vez.
 
-**28. ¿Dónde se define el package de Android y por qué hay que conservarlo?**
+28. ¿Dónde se define el package Android de tu app y por qué importa conservarlo al generar una actualización?
 
-Está en el `app.json` dentro de `android.package`, en mi caso `com.alexcast.cineapp`. Hay que mantenerlo porque es como el DNI de la app, si lo cambio Android y Play Store lo toman como otra app diferente y ya no se actualiza la que estaba instalada. Igual con la keystore, si cambia la firma tampoco deja actualizar.
+En el app.json en `android.package`. Hay que conservarlo porque Android identifica la app por ese package, si lo cambio se instala como otra app y no se actualiza la que ya estaba. También tiene que ser la misma firma (keystore).
 
-**29. ¿Qué función probaste en el otro celular y cómo sabes que no dependía de Metro?**
+29. ¿Qué función de tu aplicación elegiste comprobar en otro teléfono y cómo verificaste que no dependía de Metro?
 
-Probé que cargue la cartelera de películas y entrar al detalle de una película. Como tengo iPhone, lo instalé en el emulador MSI App Player que es Android. La app la abrí desde su ícono, no desde Expo Go, y el APK de preview no se conecta a Metro, trae todo el código adentro, así que cargó solo con internet para la API.
+Que cargue la cartelera y abrir el detalle de una película. La abrí desde su ícono en el emulador, no desde Expo Go, y cargó igual sin tener el servidor de Expo prendido.
 
-**30. ¿Qué revisaste antes de compilar si tu app usa una API?**
+30. Si tu app usa una API, ubicación o mapas, ¿qué dato, permiso o servicio revisaste antes de compilar?
 
-Mi app usa la API de TMDB, así que revisé que la URL y la API key lleguen al build. Como dije arriba, el `.env` no se sube, por eso las registré como variables de entorno en Expo y el `eas.json` las toma con `environment`. También revisé que no esté usando localhost porque el celular de otra persona no puede entrar a mi laptop. No uso mapas ni ubicación, solo necesita internet.
+Usa la API de TMDB. Revisé que la URL y la API key lleguen al build, porque el .env no se sube a EAS. Las puse como variables de entorno en Expo y en el eas.json cada perfil tiene su `environment`. También que no use localhost.
 
-**31. ¿Por qué hacer el eas build de iOS no significa que ya está en la App Store?**
+31. ¿Por qué haber completado eas build para iOS no implica que la app ya esté publicada en App Store?
 
-Porque compilar solo te da el archivo .ipa. Para que salga en la App Store primero necesitas pagar la cuenta de Apple Developer, subir la app a App Store Connect, probarla en TestFlight, llenar toda la info de la ficha y privacidad y al final Apple la revisa y recién si la aprueban se publica.
+Porque el build solo genera el archivo .ipa. Para publicarla hay que tener la cuenta de Apple Developer, subirla a App Store Connect, probarla en TestFlight, llenar la ficha y esperar que Apple la revise y la apruebe.
 
-## ¿Qué puedo publicar hoy sin pagar y qué necesita cuenta de tienda?
+## ¿Qué podría publicar hoy sin pagar y qué requiere una cuenta de tienda?
 
-Sin pagar puedo compilar el APK y el AAB con la cuenta gratis de Expo y pasarle el APK a quien quiera para que lo instale. Para subir a Google Play necesito la cuenta de Play Console que cuesta 25 dólares una sola vez, y como sería cuenta nueva también tendría que hacer una prueba cerrada con 12 personas por 14 días antes de publicar. Para iPhone necesito el Apple Developer Program que cuesta 99 dólares al año, sin eso no puedo sacar la IPA ni usar TestFlight.
+Sin pagar puedo compilar el APK y el AAB con la cuenta gratis de Expo y compartir el APK para que lo instalen. Para subirlo a Google Play necesito la cuenta de Play Console (25 dólares una vez) y para iPhone el Apple Developer Program (99 dólares al año).
